@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>News</title>
+    <style>
+        body {
+            font-family: Arial;
+        }
+        .container {
+            display: flex;
+        }
+        .left {
+            width: 25%;
+            background: #f1f1f1;
+            padding: 15px;
+        }
+        .right {
+            width: 75%;
+            padding: 15px;
+        }
+        .news-card {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        a {
+            text-decoration: none;
+            color: white;
+            background: blue;
+            padding: 5px 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="left">
+        <h3>Kategoriyalar</h3>
+        <ul>
+            {% for category in categories %}
+                <li>{{ category.name }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="right">
+        <h2>Yangiliklar</h2>
+
+        {% for new in news %}
+            <div class="news-card">
+                <h3>{{ new.title }}</h3>
+                
+                <p>
+                    {{ new.description }}
+                </p>
+
+           <a href="{% url 'detail' new.id %}">Batafsil</a>
+        </div>
+        {% endfor %}
+        
+    </div>
+    
+</div>
+
+</body>
+</html>
